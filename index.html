@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Une photo de nous 4 ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f5f5;
+      padding: 30px;
+    }
+
+    img {
+      max-width: 90%;
+      max-height: 70vh;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      margin-top: 20px;
+
+      /* ✨ animation */
+      opacity: 0;
+      transform: scale(0.95);
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    p {
+      color: #666;
+      font-size: 18px;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-style: italic;
+      color: #444;
+    }
+
+    /* Message d'accueil */
+    .accueil {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      animation: fadeIn 2s ease;
+    }
+
+    .accueil .intro {
+      font-size: 22px;
+      font-style: italic;
+      margin: 30px 0;
+    }
+
+    .accueil .fin {
+      margin-top: 30px;
+      font-style: italic;
+      color: #a56b75;
+    }
+
+    .accueil h2 {
+      margin-top: 40px;
+      color: #a56b75;
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+
+// 📅 DATE DE DÉBUT
+const startDate = new Date("2026-01-01T00:00:00");
+const today = new Date();
+
+// 🎁 MESSAGE AVANT LE LANCEMENT
+if (today < startDate) {
+
+  document.body.innerHTML = `
+    <div class="accueil">
+      <h1>❤️ Une photo de nous 4 ❤️</h1>
+
+      <p class="intro">
+        Parce que les plus beaux souvenirs sont ceux
+        que l'on partage ensemble...
+      </p>
+
+      <p>
+        Je vous ai préparé une petite surprise.
+      </p>
+
+      <p>
+        À partir du 1er janvier 2027,
+        découvrez une nouvelle photo de notre famille
+        tous les deux jours !
+      </p>
+
+      <p class="fin">
+        Beaucoup de souvenirs, beaucoup d'amour et une année
+        entière à revivre nos meilleurs moments. ❤️
+      </p>
+
+      <h2>Rendez-vous le 1er janvier ! 🎁</h2>
+    </div>
+  `;
+
+} else {
+
+// 🔒 MOT DE PASSE
+const password = "rayfamily";
+
+let userPassword = prompt("Entrez le mot de passe ❤️");
+
+if (userPassword !== password) {
+  document.body.innerHTML = "<h1>Accès refusé</h1>";
+} else {
+
+  document.body.innerHTML = `
+    <h1>🎁 Une photo de nous 4</h1>
+    <p id="jour"></p>
+    <img id="photo" src="">
+    <p id="message"></p>
+  `;
+
+  const diffTime = today - startDate;
+  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+  const photoIndex = Math.floor(diffDays / 2) + 1;
+
+  const maxPhotos = 185;
+  const day = Math.min(photoIndex, maxPhotos);
+
+  // 📸 afficher photo
+  const photo = document.getElementById("photo");
+
+  photo.onerror = () => {
+    photo.onerror = null;
+    photo.src = "photos/jour" + day + ".jpeg";
+  };
+
+  photo.src = "photos/jour" + day + ".jpg";
+
+  // 📅 texte du jour
+  document.getElementById("jour").innerText = "";
+
+  // 💬 messages personnalisés
+  const messages = [
+    "Trop beaux à Lyon ❤️",
+    "Ahlala Leukerbad 🥹",
+    "Ski en famille 💛",
+    "Nos meilleurs moments",
+    "Joyeux anniversaire !",
+    "Que de beaux sourires",
+    "Quelles têtes ✨",
+    "Jolis peignoirs",
+    "Attention au soleil !",
+    "Magnifique papa",
+    "Oui une histoire !",
+    "Mariage ❤️",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+
+  ];
+
+  // boucle sur les messages
+  const message = messages[(day - 1) % messages.length];
+
+  document.getElementById("message").innerText = message;
+}
+}
+
+</script>
+
+</body>
+</html>
